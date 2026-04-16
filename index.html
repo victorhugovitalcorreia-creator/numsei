@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Eu Te Amo - Lento</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #0f0f0f;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            touch-action: none; /* Melhora o toque no celular */
+        }
+
+        .instruction {
+            color: rgba(255, 100, 100, 0.4);
+            font-size: 1rem;
+            pointer-events: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .frase {
+            position: absolute;
+            color: #ff4d6d;
+            font-weight: 600;
+            font-size: 1.4rem;
+            pointer-events: none;
+            white-space: nowrap;
+            /* Aumentado para 3 segundos para ser mais lento */
+            animation: flutuarLento 3s ease-out forwards;
+            text-shadow: 0 0 8px rgba(255, 77, 109, 0.5);
+        }
+
+        @keyframes flutuarLento {
+            0% {
+                transform: translate(-50%, -50%) translateY(0) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+                transform: translate(-50%, -50%) translateY(-10px) scale(1);
+            }
+            100% {
+                /* Sobe mais suavemente */
+                transform: translate(-50%, -50%) translateY(-150px) rotate(-5deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="instruction" id="instruction">Deslize devagar...</div>
+
+    <script>
+        const body = document.body;
+        const instruction = document.getElementById('instruction');
+        
+        let podeCriar = true; // Variável para controlar a velocidade de criação
+
+        function criarFrase(x, y) {
+            // Se não puder criar agora, sai da função
+            if (!podeCriar) return;
+
+            if (instruction) instruction.style.display = 'none';
+
+            const novaFrase = document.createElement('span');
+            novaFrase.innerText = 'eu te amo pampam';
+            novaFrase.classList.add('frase');
+            
+            novaFrase.style.left = x + 'px';
+            novaFrase.style.top = y + 'px';
+
+            body.appendChild(novaFrase);
+
+            // Controla a densidade: Só permite criar outra frase após 100ms
+            podeCriar = false;
+            setTimeout(() => { podeCriar = true; }, 100);
+
+            // Remove do HTML após a animação de 3s acabar
+            setTimeout(() => {
+                novaFrase.remove();
+            }, 3000);
+        }
+
+        // Detecta movimento (Mouse e Touch)
+        body.addEventListener('pointermove', (e) => {
+            criarFrase(e.clientX, e.clientY);
+        });
+
+        // Detecta clique/toque parado
+        body.addEventListener('pointerdown', (e) => {
+            criarFrase(e.clientX, e.clientY);
+        });
+    </script>
+</body>
+</html>
